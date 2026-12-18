@@ -10,6 +10,10 @@ public class DatabaseProvider(Config<VipConfig> coreConfig)
 
     private static string BuildConnectionString(VipConnection data)
     {
+        if (data.MaximumPoolSize == 0 || data.MinimumPoolSize > data.MaximumPoolSize)
+            throw new ArgumentException(
+                "In vip_core.json, Connection.MaximumPoolSize must be positive and at least Connection.MinimumPoolSize.");
+
         return new MySqlConnectionStringBuilder
         {
             Server = data.Host,
@@ -18,8 +22,8 @@ public class DatabaseProvider(Config<VipConfig> coreConfig)
             Password = data.Password,
             Port = data.Port,
             Pooling = true,
-            MinimumPoolSize = 0,
-            MaximumPoolSize = 640,
+            MinimumPoolSize = data.MinimumPoolSize,
+            MaximumPoolSize = data.MaximumPoolSize,
             ConnectionIdleTimeout = 30
         }.ConnectionString;
     }

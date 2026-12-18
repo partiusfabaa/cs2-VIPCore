@@ -32,4 +32,6 @@ public class VipConnection
     public required string User { get; init; }
     public required string Password { get; init; }
     public uint Port { get; init; }
+    public uint MinimumPoolSize { get; init; } = 0;
+    public uint MaximumPoolSize { get; init; } = 640;
 }
